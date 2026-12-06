@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ExampleShop: From Request to Review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M3 4.5c3-1.3 6-1 9 1 3-2 6-2.3 9-1v14c-3-1.3-6-1-9 1-3-2-6-2.3-9-1zM12 5.5v14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM15 5h3v14h-3z"/></symbol>
+    <symbol id="icon-replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7.4M4 4v6h6"/></symbol>
+    <symbol id="icon-final" viewBox="0 0 24 24"><path d="m4 5 11 7-11 7zM19 5v14"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 8.5a8.5 8.5 0 1 1 .5 8.2M3.5 3.5v5.7h5.7M12 7.5V12l3.2 1.8"/></symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-notes" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8.5 8h7m-7 4h7m-7 4H13"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM3 12.5l9 4.5 9-4.5M3 17l9 4.5 9-4.5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="lesson-id"><span class="book-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span><span>Module 7</span></div>
+      <span class="course-title">ExampleShop: From Request to Review</span>
+      <div class="progress"><span id="progress-text">Scene 1 of 7</span><span id="progress-track" aria-hidden="true"></span></div>
+    </div>
+  </header>
+  <main class="page">
+    <header class="intro">
+      <div class="meta-row"><span id="context" class="context"></span><span id="orientation" hidden>Part 1: design <span>→</span> Part 2: inspect work <span>→</span> Human decision</span></div>
+      <h1 id="headline" tabindex="-1">From approval rules to the demo.</h1>
+      <p id="takeaway">Different work needs different checks.</p>
+    </header>
+    <section id="scene" aria-labelledby="headline"></section>
+    <noscript><p>Enable JavaScript in this browser to run the seven-scene visualization.</p></noscript>
+    <p id="milestone" class="milestone" role="status" aria-live="polite" aria-atomic="true"></p>
+    <nav class="transport" aria-label="Presenter controls">
+      <div class="control-group playback-group">
+        <button id="play" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Play</button>
+        <button id="pause" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg>Pause</button>
+      </div>
+      <div class="control-group utilities">
+        <button id="replay" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-replay"/></svg>Replay scene</button>
+        <button id="final" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-final"/></svg>Show final state</button>
+        <button id="reset" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>Reset demo</button>
+      </div>
+      <button id="motion" class="motion" type="button" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Reduced motion</button>
+      <div class="control-group navigation">
+        <button id="previous" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg>Previous</button>
+        <button id="next" type="button" class="primary">Next<svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+      </div>
+    </nav>
+    <details id="notes">
+      <summary><svg class="icon" aria-hidden="true"><use href="#icon-notes"/></svg>Presenter notes</summary>
+      <div id="notes-body"></div>
+    </details>
+  </main>
+</body>
+</html>
