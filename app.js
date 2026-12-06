@@ -29,7 +29,7 @@ const lesson = [
       "The purchase comparison explains the change in oversight. The demo checks who makes the request, which records it covers, and what evidence supports the next action."
     ],
     "cue": "The two familiar cues have resolved into labeled technical request types; the audience can see which source each needs.",
-    "hold": "At least 5 seconds after the mapping and any selection; proposed scene allocation 40 seconds."
+    "hold": "At least 5 seconds after the mapping and each example; proposed scene allocation 40 seconds."
   },
   {
     "title": "Define the job and its boundaries.",
@@ -76,7 +76,7 @@ const lesson = [
       "The decision and audit row still need to be created and checked. The audit row records the checks and outcome. Package preparation requires its own explicit request."
     ],
     "cue": "Account identification and evidence evaluation are distinct; decision/audit evidence stays pending; preparation request is still required.",
-    "hold": "Automatic pause after account-identification state; at least 6 seconds for final grouped requirements; proposed allocation 55 seconds."
+    "hold": "Pause after account identification and recorded verification. Read for at least 6 seconds for final grouped requirements; proposed allocation 55 seconds."
   },
   {
     "title": "Show the evidence behind the result.",
@@ -117,7 +117,6 @@ const feedback = {
 };
 
 const byId = id => document.getElementById(id);
-const icon = name => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
 
 // Position the original, untrimmed image relative to its registered visible box.
 function art(id, className = "") {
@@ -151,14 +150,14 @@ function fileRows(names, id, className = "") {
     `<li>${art(id)}<span>${name}</span></li>`).join("")}</ul>`;
 }
 
-function caption(primary = "", secondary = "") {
-  return `<div class="caption-band">${primary ? `<p>${primary}</p>` : ""}
+function caption(primary, secondary = "") {
+  return `<div class="caption-band" data-part="scene-caption">${primary ? `<p>${primary}</p>` : ""}
     ${secondary ? `<p class="qualifier">${secondary}</p>` : ""}</div>`;
 }
 
 function openingPair(key, familiar, role, title, source, relation, cue, sourceArt) {
   return `<div class="example-pair" data-route="${key}">
-    <div class="map-top" data-part="${key}-map">
+    <div class="map-top">
       <div class="mapping-kicker"><span class="mapping-mark"></span>${role}</div>
       <div class="mapped-title">
         <h2 data-part="${key}-familiar">${familiar}</h2>
@@ -166,9 +165,9 @@ function openingPair(key, familiar, role, title, source, relation, cue, sourceAr
       </div>
       <p class="familiar-caption" data-part="${key}-anchor" hidden>${familiar}</p>
     </div>
-    <div class="objects" data-part="${key}-objects">${art(cue, "familiar-object")}${art(sourceArt, "source-object")}</div>
+    <div class="objects">${art(cue, "familiar-object")}<span data-part="${key}-source-art" hidden>${art(sourceArt, "source-object")}</span></div>
     <div class="source-caption" data-part="${key}-source" hidden>
-      <strong>${source}</strong><span>${relation}</span></div>
+      <strong>${source}</strong><span>${relation}</span><p class="route-feedback" data-part="${key}-feedback" hidden>${feedback[key]}</p></div>
   </div>`;
 }
 
@@ -179,17 +178,11 @@ function sceneOne() {
       ${openingPair("public", "Paperclips", "Routine work", "Public-policy question", "Public rule", "Answer from policy", "A013", "A003")}
       ${openingPair("own_data", "Large purchase", "More checks + evidence", "Own-data request", "Personal records", "Additional evidence required", "A014", "A008")}
     </div>
-    <div class="request-rest">${art("A011", "tray")}<span data-part="token" class="request-token" hidden>${art("A004")}</span></div>
+    <div class="request-rest">${art("A011", "tray")}</div>
     <div class="choice-path" data-part="choice-path" hidden>${track("selection-track")}</div>
+    <div class="token-track"><span data-part="token" class="request-token" hidden>${art("A004")}</span></div>
   </div>
-  ${caption("<strong>DSAR:</strong> a person asks for a copy of their own personal data.", "The demo prepares records. No purchase is made.")}
-  <div class="example-controls">
-    <div class="segmented" role="group" aria-label="Select an example request">
-      <button type="button" id="choose-public" aria-pressed="false" disabled>Public-policy question</button>
-      <button type="button" id="choose-own" aria-pressed="false" disabled>Own-data request</button>
-    </div>
-    <p id="choice-feedback" aria-live="polite" aria-atomic="true"></p>
-  </div>`;
+  ${caption("<strong>DSAR:</strong> a person asks for a copy of their own personal data.", "The demo prepares records. No purchase is made.")}`;
 }
 
 function sceneTwo() {
@@ -215,7 +208,7 @@ function sceneThree() {
       <section class="zone rules-zone"><p class="source-ref">Prepared reference: cfg_v002.</p><h2>Standing rules</h2>
         <div data-part="books">${fileRows(modules, "A006")}</div></section>
       <div class="bridge-link" data-part="governs" hidden><p>Rules govern this work</p>${track("governs-track")}</div>
-      <section class="zone work-zone"><h2>Current work</h2><p>Select one active request.</p>
+      <section class="zone work-zone" data-part="current-work"><h2>Current work</h2><p>Select one active request.</p>
         <div class="stacked-art">${art("A011", "work-tray")}<span data-part="active-case">${art("A004")}</span></div>
         <p class="retained" data-part="prior-work" hidden><span class="paper-outline" aria-hidden="true"></span>Earlier work retained</p></section>
     </div>
@@ -231,7 +224,7 @@ function sceneFour() {
         <blockquote>${policy}</blockquote></div>
         <p class="paperclip-cue">${art("A013")}Paperclips: routine-work cue.</p></section>
       <div class="bridge-link" data-part="reply-link" hidden><p>Supported by public policy</p>${track("policy-track")}</div>
-      <div class="reply-side"><section class="zone reply-zone" data-part="reply" hidden>
+      <div class="reply-side" data-part="reply-and-records"><section class="zone reply-zone" data-part="reply" hidden>
         ${art("A010", "reply-sheet")}<h2>Support reply</h2><p>${policy}</p></section>
         <div class="closed-records">${art("A008")}<span>Personal records<span class="secondary-line">Closed</span></span></div></div>
     </div>
@@ -239,12 +232,12 @@ function sceneFour() {
 }
 
 function sceneFive() {
-  return `<div class="board process-board intake-board">
+  return `<div class="board process-board intake-board" data-view="identify">
     ${desk("back-desk")}
     <div class="process-grid intake-grid">
       <section class="zone intake-zone"><p class="source-ref">Locate the claimed account</p>
         <div data-part="intake-envelope">${pair("intake-pair", "A004", "A005")}</div>
-        <h2 data-part="identified" hidden>Account identified</h2></section>
+        <h2 data-part="identified" hidden>Account identified</h2><p class="identify-caption" data-part="review-required" hidden>Evidence review is still required.</p></section>
       <section class="zone receipt-zone" data-part="review-request" hidden><h2>Operator requests verification review</h2>
         <div data-part="event" hidden><div class="event-heading">${art("A007")}<strong>Recorded verification event</strong></div>
         <p>Evaluate supplied evidence</p>
@@ -256,7 +249,11 @@ function sceneFive() {
     </div>
     <div class="intake-records">${art("A008")}<span>Personal records <span class="record-state">Closed</span></span></div>
   </div>
-  <div class="definition-strip" data-part="intake-definitions" hidden><p><strong>Recorded verification event:</strong> a supplied record of a verification outcome.</p><p><strong>Data scope:</strong> permitted categories requested for this person.</p><p><strong>Audit row:</strong> a row recording checks and outcome.</p></div>
+  <div class="definition-strip" data-part="intake-definitions" hidden>
+    <p><strong>Recorded verification event:</strong> a supplied record of a verification outcome.</p>
+    <p data-part="scope-definition" hidden><strong>Data scope:</strong> permitted categories requested for this person.</p>
+    <p data-part="audit-definition" hidden><strong>Audit row:</strong> a row recording checks and outcome.</p>
+  </div>
   ${caption("All 16 conditions remain required.", evidenceCaption)}`;
 }
 
@@ -273,26 +270,25 @@ function sceneSix() {
       ${familiar.map(([id,name])=>`<div><strong>${name}</strong>${art(id)}</div>`).join("")}
     </div>
     <div class="desk-records" data-part="desk-records">${art("A008")}<span>Personal records · Closed</span></div>
-    <div class="reveal-tools">
-      <button id="reveal" class="primary" type="button" aria-controls="relationship-map" aria-expanded="false">${icon("layers")}<span>Show evidence connections</span></button>
-      <p id="reveal-help" hidden>Use Play or Pause to continue the reveal.</p>
-    </div>
-    <div id="relationship-map" class="signature-grid">
+
+    <div class="signature-grid">
       <section class="sig-modules tech-surface" data-part="sources" hidden><h2>Rules govern work</h2>
         ${fileRows(modules, "A006")}<p class="source-ref">Prepared reference: cfg_v002.</p></section>
-      <div class="sig-case tech-surface" data-part="operator" hidden>
-        <h2 class="operator-label"><span class="sequence-number">1</span>Request preparation</h2><p class="operator-text">Operator requests package preparation</p>
-        <div class="case-evidence" data-part="case-evidence" hidden>
-          ${pair("case-pair", "A004", "A005")}<strong>Current case</strong>${art("A007")}<span>Evidence supports the decision</span></div><div class="candidate-link" data-part="candidate-link" hidden>${track("candidate-track")}</div>
+      <div class="sig-work">
+        <div class="sig-case tech-surface" data-part="operator" hidden>
+          <h2 class="operator-label"><span class="sequence-number">1</span>Request preparation</h2><p class="operator-text">Operator requests package preparation</p>
+          <div class="case-evidence" data-part="case-evidence" hidden>
+            ${pair("case-pair", "A004", "A005")}<strong>Current case</strong>${art("A007")}<span>Evidence supports the decision</span></div><div class="candidate-link" data-part="candidate-link" hidden>${track("candidate-track")}</div>
+        </div>
+        <section class="sig-candidates tech-surface" data-part="candidates" hidden>
+          <h2><span class="sequence-number">2</span>Draft and check decision/audit</h2>
+          <div class="candidate-row">${candidate("case_decision","A010")}${candidate("audit_log_entry","A012")}</div>
+        </section>
+        <section class="sig-checks tech-surface" data-part="checks" hidden><h2>Required checks</h2>
+          <div class="checks-link">Check candidates first${track("checks-track")}</div>
+          <ul class="check-list"><li>Check file structure</li><li>Compare content with sources</li></ul></section>
       </div>
-      <section class="sig-candidates tech-surface" data-part="candidates" hidden>
-        <h2><span class="sequence-number">2</span>Draft and check decision/audit</h2>
-        <div class="candidate-row">${candidate("case_decision","A010")}${candidate("audit_log_entry","A012")}</div>
-      </section>
-      <section class="sig-checks tech-surface" data-part="checks" hidden><h2>Required checks</h2>
-        <div class="checks-link">Check candidates first${track("checks-track")}</div>
-        <ul class="check-list"><li>Check file structure</li><li>Compare content with sources</li></ul></section>
-      <section class="sig-output" aria-label="Records and internal review">
+      <section class="sig-output" aria-label="Records and internal review" data-part="result" hidden>
         <div data-part="export" hidden>
           <h2><span class="sequence-number">3</span>Generate and validate scoped export if supported</h2>
           <p class="export-condition">Only if required checks are supported</p>
@@ -312,7 +308,7 @@ function sceneSix() {
       <p class="audit-limit" data-part="audit-limit" hidden>Generated audit evidence does not establish durable storage.</p>
     </div>
   </div>
-  <div class="signature-caption"><p data-part="export-definition" hidden><strong>Scoped export:</strong> permitted records and fields for the verified person and approved request.</p><p class="qualifier">${evidenceCaption}</p></div>`;
+  <div class="signature-caption"><p data-part="export-definition" hidden><strong>Scoped export:</strong> permitted records and fields for the verified person and approved request.</p><p class="qualifier">${evidenceCaption}</p><p class="comparison-summary" data-part="comparison-summary" hidden>Conditional complete bundle and validation hold shown. No live outcome is selected.</p></div>`;
 }
 
 function sceneSeven() {
@@ -329,24 +325,40 @@ function sceneSeven() {
   </div>${caption("Later outcomes remain to be inspected.")}`;
 }
 
-// All motion samples the same local clock. An epoch invalidates the previous
-// frame before navigation or a local restart can expose a different scene.
-const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Each entry is a reading stop. Only navigation changes the selected stop.
 const scenes = [sceneOne, sceneTwo, sceneThree, sceneFour, sceneFive, sceneSix, sceneSeven];
-const phases = [
-  { entry: 3600, selection: 600 }, { entry: 2700 }, { entry: 2200 },
-  { entry: 1950 }, { identify: 500, review: 2500 },
-  { desk: 0, candidates: 3650, checks: 900, compare: 1850 }, { entry: 1700 }
+const sequence = [
+  [
+    { phase: "familiar", label: "Expense-approval desk", duration: 0 },
+    { phase: "mapping", label: "ExampleShop request types", duration: 560, anchor: "public-technical", through: "scene-caption" },
+    { phase: "public", label: "Public-policy question", duration: 600, anchor: "public-feedback" },
+    { phase: "own_data", label: "Own-data request", duration: 680, anchor: "own_data-feedback", through: "scene-caption" }
+  ],
+  [{ phase: "design", label: "Design and human decision", duration: 1700, anchor: "decision", through: "scene-caption" }],
+  [{ phase: "rules", label: "Standing rules and current work", duration: 1350, anchor: "current-work", through: "scene-caption" }],
+  [{ phase: "policy", label: "Public rule and support reply", duration: 1250, anchor: "reply-and-records", through: "scene-caption" }],
+  [
+    { phase: "identify", label: "Account identified", duration: 500 },
+    { phase: "review", label: "Recorded verification", duration: 1450, anchor: "review-request", through: "intake-definitions" },
+    { phase: "requirements", label: "Preparation requirements", duration: 650, anchor: "remaining", through: "scene-caption" }
+  ],
+  [
+    { phase: "desk", label: "Approval desk", duration: 0, anchor: "familiar", through: "desk-records" },
+    { phase: "sources", label: "Evidence connections", duration: 1950, anchor: "sources", through: "operator" },
+    { phase: "candidates", label: "Draft decision and audit", duration: 740, anchor: "candidates" },
+    { phase: "checks", label: "Required checks", duration: 700, anchor: "checks" },
+    { phase: "compare", label: "Conditional bundle and hold", duration: 1500, anchor: "result", through: "comparison-summary" }
+  ],
+  [{ phase: "handoff", label: "Live Part 1 handoff", duration: 1150, anchor: "handoff", through: "scene-caption" }]
 ];
-const state = {
-  scene: 0, phase: "entry", elapsed: 0, epoch: 0, playback: "ready",
-  selection: null, reduced: motionQuery.matches, motionOverride: null
-};
+const steps = sequence.flatMap((group, scene) => group.map((step, index) => ({
+  ...step, scene, number: index + 1, count: group.length
+})));
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const state = { index: -1, scene: -1, phase: "", frame: 0, epoch: 0, reduced: motionQuery.matches };
 let parts = {};
-let frame = 0;
-let lastTick = 0;
-let tokenStart = 0;
-let tokenPosition = 0;
+let board;
+let routeCards = [];
 const clamp = n => Math.max(0, Math.min(1, n));
 const fraction = (time, start, duration) => clamp((time - start) / duration);
 
@@ -425,318 +437,235 @@ function paperFlecks(time) {
   });
 }
 
-function paintOpening() {
-  const selecting = state.phase === "selection";
-  const time = selecting ? 3600 : state.elapsed;
-  const mapped = time >= 3600;
-  const chosen = mapped && state.selection;
-  const board = byId("scene").firstElementChild;
-  const deskEntry = state.reduced ? 1 : fraction(time, 0, 600);
-  board.querySelector(".workdesk").style.opacity = .35 + .65 * deskEntry;
-  board.querySelector(".workdesk").style.transform = `translate(-50%,${(1 - ease(deskEntry)) * 12}px)`;
-  for (const key of ["public", "own_data"]) {
-    arrive(`${key}-objects`, time, 650, 300, 0, 30);
-    // Familiar labels remain readable through the opening beat.
-    const cross = state.reduced ? Number(time >= 3000) : fraction(time, 3000, 600);
-    visible(`${key}-familiar`, cross < 1);
-    parts[`${key}-familiar`].style.opacity = 1 - cross;
-    arrive(`${key}-technical`, time, 3000, 600);
-    arrive(`${key}-anchor`, time, 3000, 600);
-    arrive(`${key}-source`, time, 3000, 600);
-    board.querySelector(`[data-route="${key}"]`).classList.toggle("selected", chosen === key);
-    const button = byId(key === "public" ? "choose-public" : "choose-own");
-    button.disabled = !mapped;
-    button.title = mapped ? "" : "Available after the mapping settles. Show final state also reveals the examples.";
-    button.setAttribute("aria-pressed", String(chosen === key));
+function paintOpening(t) {
+  const { phase } = state;
+  const mappingTime = phase === "familiar" ? -1 : phase === "mapping" ? t : 560;
+  const mapped = mappingTime >= 0;
+  const crossfade = state.reduced ? Number(mapped) : fraction(mappingTime, 0, 560);
+  const selected = phase === "public" || phase === "own_data" ? phase : null;
+
+  for (const card of routeCards) {
+    const key = card.dataset.route;
+    visible(`${key}-familiar`, crossfade < 1);
+    parts[`${key}-familiar`].style.opacity = 1 - crossfade;
+    for (const label of ["technical", "anchor", "source", "source-art"]) {
+      arrive(`${key}-${label}`, mappingTime, 0, 560);
+    }
+    const covered = selected === key || (key === "public" && selected === "own_data");
+    visible(`${key}-feedback`, covered);
+    card.classList.toggle("selected", selected === key);
   }
-  visible("token", time >= 3000);
-  const destination = !chosen ? 0 : chosen === "public" ? -1 : 1;
-  const p = selecting ? fraction(state.elapsed, 0, 600) : 1;
-  tokenPosition = selecting ? tokenStart + (destination - tokenStart) * ease(p) : destination;
-  parts.token.style.setProperty("--token-position", tokenPosition);
-  const left = chosen === "public";
+  const left = selected === "public";
+  const progress = state.reduced ? 1 : fraction(t, 0, left ? 600 : 680);
+  const from = selected === "own_data" ? -1 : 0;
+  const to = left ? -1 : 1;
+  const position = selected ? from + (to - from) * ease(progress) : 0;
+  visible("token", mapped);
+  parts.token.style.setProperty("--token-position", position);
+  visible("choice-path", Boolean(selected));
   parts["choice-path"].classList.toggle("left", left);
-  visible("choice-path", Boolean(chosen));
-  guideDots("selection-track", selecting ? state.elapsed / 600 : -1, left);
-  const message = chosen ? feedback[chosen] : "";
-  if (byId("choice-feedback").textContent !== message) byId("choice-feedback").textContent = message;
+  guideDots("selection-track", selected ? progress : -1, left);
 }
 
 function paintDesign(t) {
-  arrive("seed-sheets", t, 0, 700, -60);
-  for (let i = 0; i < 6; i++) arrive(`job-${i}`, t, (i < 3 ? 900 : 1600) + (i % 3) * 90, 240);
-  arrive("decision", t, 2400, 300);
+  arrive("seed-sheets", t, 0, 450, -32);
+  for (let i = 0; i < 6; i++) arrive(`job-${i}`, t, (i < 3 ? 430 : 910) + (i % 3) * 60, 180);
+  arrive("decision", t, 1430, 270);
 }
 
 function paintRules(t) {
-  arrive("books", t, 0, 650, -32);
+  arrive("books", t, 0, 500, -26);
   const bookRows = parts.books.querySelectorAll("li");
   bookRows.forEach((row, index) => {
-    const distance = state.reduced ? 0 : 1 - ease(fraction(t, 0, 650));
+    const distance = state.reduced ? 0 : 1 - ease(fraction(t, 0, 500));
     row.style.transform = `translateY(${-16 * index * distance}px)`;
   });
-  arrive("active-case", t, 1000, 500, 45, -12);
-  arrive("governs", t, 1750, 450);
-  arrive("prior-work", t, 1750, 450);
-  trace("governs-track", (t - 1750) / 450);
-  guideDots("governs-track", (t - 1760) / 440);
+  arrive("active-case", t, 590, 360, 30, -8);
+  arrive("governs", t, 955, 395);
+  arrive("prior-work", t, 955, 395);
+  trace("governs-track", (t - 955) / 395);
+  guideDots("governs-track", (t - 970) / 380);
 }
 
 function paintPolicy(t) {
   arrive("public-policy", t, 0, 200);
-  arrive("reply-link", t, 500, 240);
-  trace("policy-track", (t - 500) / 600);
-  guideDots("policy-track", (t - 520) / 580);
-  arrive("reply", t, 1350, 600, 26);
+  arrive("reply-link", t, 300, 220);
+  trace("policy-track", (t - 300) / 530);
+  guideDots("policy-track", (t - 315) / 515);
+  arrive("reply", t, 830, 420, 24);
 }
 
 function paintIntake(t) {
-  const reviewing = state.phase === "review";
-  const intake = reviewing ? 500 : t;
-  const review = reviewing ? t : -1;
+  const { phase } = state;
+  const intake = phase === "identify" ? t : 500;
+  const review = phase === "requirements" ? 1450 : phase === "review" ? t : -1;
+  const remaining = phase === "requirements" ? t : -1;
+  board.dataset.view = phase;
   parts["intake-envelope"].style.transform = `translateX(${state.reduced ? 0 : -40 * (1 - ease(fraction(intake, 0, 500)))}px)`;
   replacePair("intake-pair", fraction(intake, 0, 500));
   arrive("identified", intake, 250, 250);
+  arrive("review-required", phase === "identify" ? intake : -1, 250, 250);
   arrive("review-request", review, 0, 250);
-  arrive("event", review, 400, 350);
-  for (let i = 0; i < 3; i++) arrive(`binding-${i}`, review, 400 + i * 350, 350);
-  arrive("remaining", review, 1800, 700);
-  arrive("intake-definitions", review, 1800, 700);
+  arrive("event", review, 380, 320);
+  for (let i = 0; i < 3; i++) arrive(`binding-${i}`, review, 380 + i * 350, 320);
+  arrive("intake-definitions", review, 380, 260);
+  for (const name of ["remaining", "scope-definition", "audit-definition"]) arrive(name, remaining, 0, 650);
 }
 
 function paintSignature(t) {
-  const phase = state.phase;
-  const atDesk = phase === "desk";
-  const candidateTime = atDesk ? -1 : phase === "candidates" ? t : 3650;
-  const checkTime = phase === "compare" ? 900 : phase === "checks" ? t : -1;
-  const exportTime = phase === "compare" ? t : -1;
-  const technical = phase === "compare" && state.playback === "settled";
-  const board = byId("scene").firstElementChild;
-  board.dataset.view = atDesk ? "desk" : technical ? "technical" : "revealing";
-  board.classList.toggle("mapped", candidateTime >= 1400);
-  const panelShift = fraction(candidateTime, 350, 900);
-  const panelOpacity = fraction(candidateTime, 1000, 250);
+  const { phase } = state;
+  const source = phase === "desk" ? -1 : phase === "sources" ? t : 1950;
+  const drafts = phase === "candidates" ? t : ["checks", "compare"].includes(phase) ? 740 : -1;
+  const checks = phase === "compare" ? 700 : phase === "checks" ? t : -1;
+  const output = phase === "compare" ? t : -1;
+  board.dataset.view = phase === "desk" ? "desk" : source < 1330 ? "opening" : "mapped";
+
+  const panelShift = fraction(source, 300, 900);
   parts.panel.style.transform = `translateY(${state.reduced ? 0 : 120 * ease(panelShift)}px)`;
-  parts.panel.style.opacity = state.reduced ? Number(candidateTime < 350) : 1 - panelOpacity;
-  visible("familiar", candidateTime < 2300 && !(state.reduced && candidateTime >= 1400));
-  parts.familiar.style.opacity = 1 - fraction(candidateTime, 1400, 900);
-  visible("desk-records", candidateTime < 1400);
-  paperFlecks(candidateTime);
-  arrive("operator", candidateTime, 0, 250);
-  arrive("sources", candidateTime, 1400, 900, -60);
-  arrive("case-evidence", candidateTime, 1400, 450);
-  replacePair("case-pair", fraction(candidateTime, 1400, 500));
-  visible("candidate-link", candidateTime >= 2450);
-  trace("candidate-track", (candidateTime - 2450) / 1000);
-  arrive("candidates", candidateTime, 2450, 1200);
-  arrive("audit-limit", candidateTime, 2450, 700);
-  arrive("checks", checkTime, 0, 900);
-  guideDots("checks-track", checkTime / 900);
-  visible("record-station", candidateTime >= 1400);
-  replacePair("record-pair", fraction(exportTime, 0, 450));
-  const recordText = exportTime < 0 ? "Personal records · Closed" : "Permitted records";
+  parts.panel.style.opacity = state.reduced ? Number(source < 300) : 1 - fraction(source, 950, 250);
+  visible("familiar", source < 1330);
+  visible("desk-records", source < 1330);
+  paperFlecks(source);
+
+  arrive("operator", source, 0, 250);
+  arrive("sources", source, 1330, 620, -32);
+  arrive("case-evidence", source, 1330, 550);
+  replacePair("case-pair", fraction(source, 1330, 440));
+  visible("candidate-link", drafts >= 0);
+  trace("candidate-track", drafts / 400);
+  arrive("candidates", drafts, 0, 740);
+  arrive("audit-limit", drafts, 0, 520);
+  arrive("checks", checks, 0, 700);
+  guideDots("checks-track", checks / 700);
+
+  visible("result", source >= 1330);
+  visible("record-station", source >= 1330);
+  replacePair("record-pair", fraction(output, 180, 440));
+  const recordText = output < 180 ? "Personal records · Closed" : "Permitted records";
   if (parts["record-label"].textContent !== recordText) parts["record-label"].textContent = recordText;
-  visible("export", exportTime >= 0);
-  visible("receiver", exportTime >= 0);
-  visible("transfer", exportTime >= 0);
-  // The written condition is visible before the sheets leave the folder.
-  const moving = !state.reduced && exportTime >= 180 && exportTime < 900;
+  for (const name of ["export", "receiver", "transfer"]) visible(name, output >= 0);
+
+  // The written condition appears before the sheets travel to the internal tray.
+  const moving = !state.reduced && output >= 200 && output < 900;
   visible("sheets", moving);
   if (moving) Array.from(parts.sheets.children).forEach((sheet, i) => {
-    const p = fraction(exportTime, 180 + i * 65, 590);
-    sheet.style.left = `${ease(p) * 86}%`;
-    sheet.style.opacity = Math.min(1, p * 8, (1 - p) * 8);
+    const progress = fraction(output, 200 + i * 60, 580);
+    sheet.style.left = `${ease(progress) * 90}%`;
+    sheet.style.opacity = Math.min(1, progress * 8, (1 - progress) * 8);
   });
-  for (const name of ["bundle", "prepared", "hold"]) arrive(name, exportTime, 1150, 700);
-  arrive("export-definition", exportTime, 0, 200);
-
-  const reveal = byId("reveal");
-  const locked = !atDesk && !technical;
-  reveal.setAttribute("aria-disabled", String(locked));
-  reveal.setAttribute("aria-expanded", String(!atDesk));
-  if (locked) reveal.setAttribute("aria-describedby", "reveal-help");
-  else reveal.removeAttribute("aria-describedby");
-  const label = technical ? "Return to desk view" : "Show evidence connections";
-  if (reveal.lastElementChild.textContent !== label) reveal.lastElementChild.textContent = label;
-  byId("reveal-help").hidden = !locked;
+  for (const name of ["bundle", "prepared", "hold", "comparison-summary"]) arrive(name, output, 950, 550);
+  arrive("export-definition", output, 0, 200);
 }
 
 function paintHandoff(t) {
   arrive("later", t, 0, 250);
-  arrive("handoff", t, 1200, 500);
+  arrive("handoff", t, 610, 540);
 }
 
 const painters = [paintOpening, paintDesign, paintRules, paintPolicy, paintIntake, paintSignature, paintHandoff];
-function paint() {
-  painters[state.scene](state.elapsed);
-}
+const lecture = byId("lecture");
+const host = byId("scene");
+const presentation = lecture.querySelector(".presentation");
 
-function cancelFrame() {
+function cancelAnimation() {
   state.epoch++;
-  if (frame) window.cancelAnimationFrame?.(frame);
-  frame = 0;
+  if (state.frame) window.cancelAnimationFrame?.(state.frame);
+  state.frame = 0;
 }
 
-function phaseAfterHold() {
-  if (state.scene === 4 && state.phase === "identify") return "review";
-  if (state.scene === 5) return {desk:"candidates", candidates:"checks", checks:"compare"}[state.phase];
-  return null;
-}
-
-function notice(message) {
-  const node = byId("milestone");
-  if (node.textContent !== message) node.textContent = message;
-}
-
-function controls() {
-  const playing = state.playback === "playing";
-  const playable = state.playback === "paused" || state.playback === "ready" || state.playback === "semantic_pause";
-  // Playback controls stay focusable across a local transition. Their disabled
-  // action is guarded in play/pause, so keyboard focus never vanishes on a hold.
-  byId("play").setAttribute("aria-disabled", String(!playable));
-  byId("pause").setAttribute("aria-disabled", String(!playing));
-  byId("play").title = playable ? "Start or continue this scene" : playing ? "The current phase is playing" : "Scene complete. Use Replay scene to restart.";
-  byId("pause").title = playing ? "Pause the current illustration" : "Available during playback";
-  byId("previous").disabled = state.scene === 0;
-  byId("previous").title = state.scene === 0 ? "This is the first scene" : "Show the previous scene in its final state";
-  byId("next").disabled = state.scene === 6;
-  byId("next").title = state.scene === 6 ? "Final scene. The presenter switches to live Part 1." : "Enter the next scene";
-  byId("motion").setAttribute("aria-pressed", String(state.reduced));
-  const host = byId("scene");
-  host.dataset.scene = `S00${state.scene + 1}`;
-  host.dataset.phase = state.phase;
-  host.dataset.playback = state.playback;
-}
-
-function finishPhase() {
-  cancelFrame();
-  state.elapsed = phases[state.scene][state.phase];
-  state.playback = phaseAfterHold() ? "semantic_pause" : "settled";
-  paint();
-  controls();
-  const messages = {
-    identify: "Account identified. Evidence review is still required.",
-    candidates: "Draft candidates shown. Press Play to inspect required checks.",
-    checks: "Required checks shown. Press Play for the conditional comparison.",
-    compare: "Conditional complete bundle and validation hold shown. No live outcome is selected."
-  };
-  notice(messages[state.phase] || "");
-}
-
-function animate() {
-  if (typeof window.requestAnimationFrame !== "function") return finishPhase();
-  const epoch = state.epoch;
-  lastTick = performance.now();
-  function tick(now) {
-    if (epoch !== state.epoch || state.playback !== "playing") return;
-    state.elapsed = Math.min(phases[state.scene][state.phase], state.elapsed + Math.max(0, now - lastTick));
-    lastTick = now;
-    try {
-      if (state.elapsed >= phases[state.scene][state.phase]) return finishPhase();
-      paint();
-      frame = requestAnimationFrame(tick);
-    } catch (error) {
-      cancelFrame();
-      state.playback = "paused";
-      controls();
-      notice("Animation paused. Use Show final state to read this scene.");
-      console.error(error);
-    }
-  }
-  frame = requestAnimationFrame(tick);
-}
-
-function startPhase(phase) {
-  cancelFrame();
-  state.phase = phase;
-  state.elapsed = 0;
-  state.playback = "playing";
-  notice("");
-  paint();
-  controls();
-  // In still mode, the longer evidence sequences retain distinct reading
-  // frames. Each change is instant and stops at the same semantic boundary.
-  const hasStillFrames = ["candidates", "review", "compare"].includes(phase);
-  if (state.reduced && !hasStillFrames) return finishPhase();
-  animate();
-}
-
-function play() {
-  if (state.playback === "paused") {
-    state.playback = "playing";
-    notice("");
-    controls();
-    animate();
-  } else if (state.playback === "ready" || state.playback === "semantic_pause") {
-    const next = phaseAfterHold();
-    if (next) startPhase(next);
-  }
-}
-
-function pause() {
-  if (state.playback !== "playing") return;
-  cancelFrame();
-  state.playback = "paused";
-  controls();
-  notice("Paused. Press Play to continue.");
-}
-
-function finalState() {
-  cancelFrame();
-  state.phase = Object.keys(phases[state.scene]).at(-1);
-  if (state.scene === 0) state.phase = "entry";
-  finishPhase();
-}
-
-function deskState() {
-  cancelFrame();
-  state.phase = "desk";
-  state.elapsed = 0;
-  state.playback = "ready";
-  notice("");
-  paint();
-  controls();
-}
-
-function enterScene(index, final = false, moveFocus = false) {
-  cancelFrame();
-  state.scene = index;
-  tokenStart = 0;
-  tokenPosition = 0;
+function mountScene(index) {
   const content = lesson[index];
   byId("context").textContent = content.context;
   byId("orientation").hidden = index === 0;
   byId("headline").textContent = content.title;
   byId("takeaway").textContent = content.premise;
-  byId("progress-text").textContent = `Scene ${index + 1} of 7`;
-  byId("progress-track").innerHTML = scenes.map((_,i)=>`<i class="${i === index ? "current" : i < index ? "visited" : ""}"></i>`).join("");
-  const host = byId("scene");
+  byId("progress-text").textContent = `Scene ${index + 1} of ${scenes.length}`;
+  byId("progress-track").innerHTML = scenes.map((_, i) =>
+    `<i class="${i === index ? "current" : i < index ? "visited" : ""}"></i>`).join("");
   host.innerHTML = scenes[index]();
+  board = host.firstElementChild;
+  routeCards = board.querySelectorAll(".example-pair");
   parts = Object.fromEntries(Array.from(host.querySelectorAll("[data-part]"), el => [el.dataset.part, el]));
   updateNotes(index);
-  if (final) finalState();
-  else if (index === 5) deskState();
-  else startPhase(index === 4 ? "identify" : "entry");
-  if (moveFocus) {
-    byId("headline").focus({preventScroll: true});
-    window.scrollTo({top: 0, behavior: "instant"});
-  }
 }
 
-function choose(selection) {
-  if (state.scene !== 0 || byId("choose-public").disabled) return;
-  tokenStart = tokenPosition;
-  state.selection = selection;
-  startPhase("selection");
+function updateNavigation(step) {
+  const next = steps[state.index + 1];
+  byId("previous").setAttribute("aria-disabled", String(state.index === 0));
+  byId("next").setAttribute("aria-disabled", String(!next));
+  byId("step-title").textContent = step.label;
+  byId("step-count").hidden = step.count < 2;
+  byId("step-count").textContent = `${step.number} of ${step.count}`;
+  byId("step-cue").textContent = next ? `Up next · ${next.label}` : "Ready to switch to the live demonstration.";
+  host.dataset.scene = `S00${step.scene + 1}`;
+  host.dataset.phase = step.phase;
 }
 
-function setReduced(value) {
-  state.reduced = value;
-  if (value && ["playing","paused"].includes(state.playback)) finishPhase();
-  else {
-    paint();
-    controls();
+// On short displays, bring the newly revealed material into the scroll pane.
+function revealInView(step) {
+  if (!step.anchor) return;
+  const start = parts[step.anchor].getBoundingClientRect();
+  const end = step.through ? parts[step.through].getBoundingClientRect() : start;
+  const pane = lecture.getBoundingClientRect();
+  const inset = 12;
+  const bottom = Math.max(start.bottom, end.bottom);
+  const available = pane.height - 2 * inset;
+  let scroll = lecture.scrollTop;
+  if (bottom - start.top > available || start.top < pane.top + inset) {
+    scroll += start.top - pane.top - inset;
+  } else if (bottom > pane.bottom - inset) {
+    scroll += bottom - pane.bottom + inset;
   }
+  const stageEnd = presentation.offsetHeight;
+  const maxScroll = Math.max(0, stageEnd - lecture.clientHeight);
+  const wanted = Math.min(scroll, maxScroll);
+
+  // On a short wide display, align to the beginning of the diagram if
+  // shifting just enough would cut the last line of the scene heading.
+  const boardTop = board.getBoundingClientRect().top + lecture.scrollTop - pane.top;
+  const headlineTop = byId("headline").getBoundingClientRect().top + lecture.scrollTop - pane.top;
+  const preferBoard = pane.width >= 901 && wanted > headlineTop && boardTop + pane.height >= stageEnd;
+  lecture.scrollTop = preferBoard ? boardTop - inset : Math.max(0, wanted);
+}
+
+function settleStep(step, originalScroll = lecture.scrollTop) {
+  cancelAnimation();
+  painters[state.scene](step.duration);
+  host.dataset.playback = "settled";
+  if (Math.abs(lecture.scrollTop - originalScroll) < 2) revealInView(step);
+  const description = `Scene ${step.scene + 1} of ${scenes.length}. ${lesson[step.scene].title} ${step.label}.`;
+  byId("announcement").textContent = description;
+}
+
+function showStep(index, forward = false) {
+  const step = steps[index];
+  if (!step || index === state.index) return;
+  cancelAnimation();
+  const sceneChanged = state.scene !== step.scene;
+  state.index = index;
+  state.scene = step.scene;
+  state.phase = step.phase;
+  if (sceneChanged) mountScene(step.scene);
+  if (sceneChanged || !step.anchor ||
+      lecture.scrollTop >= presentation.offsetHeight - 24) {
+    lecture.scrollTop = 0;
+  }
+  updateNavigation(step);
+  if (!forward || state.reduced || !step.duration || !window.requestAnimationFrame) return settleStep(step);
+
+  host.dataset.playback = "playing";
+  painters[step.scene](0);
+  const originalScroll = lecture.scrollTop;
+  const epoch = state.epoch;
+  const start = performance.now();
+  function tick(now) {
+    if (epoch !== state.epoch) return;
+    const elapsed = Math.max(0, now - start);
+    if (elapsed >= step.duration) return settleStep(step, originalScroll);
+    painters[step.scene](elapsed);
+    state.frame = requestAnimationFrame(tick);
+  }
+  state.frame = requestAnimationFrame(tick);
 }
 
 const sceneNotes = [
@@ -751,8 +680,8 @@ const sceneNotes = [
 
 function updateNotes(index) {
   const notes = lesson[index];
-  byId("notes-body").innerHTML = `<div class="notes-script"><h2>Presenter script</h2>${notes.script.map(p=>`<p>${p}</p>`).join("")}</div>
-    <aside><h2>Advance cue</h2><p>${notes.cue}</p><h2>Reading hold</h2><p>${notes.hold}</p>
+  byId("notes-body").innerHTML = `<div class="notes-script"><h3>Presenter script</h3>${notes.script.map(p=>`<p>${p}</p>`).join("")}</div>
+    <aside><h3>Advance cue</h3><p>${notes.cue}</p><h3>Reading hold</h3><p>${notes.hold}</p>
     ${sceneNotes[index] ? `<p>${sceneNotes[index]}</p>` : ""}
     <p>${particleNote}</p></aside>`;
 }
@@ -765,24 +694,10 @@ document.addEventListener("error", event => {
   img.nextElementSibling.hidden = false;
 }, true);
 
-byId("scene").addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button || button.disabled || button.getAttribute("aria-disabled") === "true") return;
-  if (button.id === "choose-public") choose("public");
-  if (button.id === "choose-own") choose("own_data");
-  if (button.id === "reveal") {
-    if (state.phase === "desk") play();
-    else if (state.playback === "settled") deskState();
-  }
+byId("previous").addEventListener("click", () => showStep(state.index - 1));
+byId("next").addEventListener("click", () => showStep(state.index + 1, true));
+motionQuery.addEventListener("change", event => {
+  state.reduced = event.matches;
+  if (state.reduced && state.frame) settleStep(steps[state.index]);
 });
-byId("play").addEventListener("click", play);
-byId("pause").addEventListener("click", pause);
-byId("final").addEventListener("click", finalState);
-byId("previous").addEventListener("click", () => { if (state.scene > 0) enterScene(state.scene - 1, true, true); });
-byId("next").addEventListener("click", () => { if (state.scene < 6) enterScene(state.scene + 1, false, true); });
-byId("replay").addEventListener("click", () => enterScene(state.scene));
-byId("reset").addEventListener("click", () => { state.selection = null; enterScene(0, false, true); });
-byId("motion").addEventListener("click", () => { state.motionOverride = !state.reduced; setReduced(state.motionOverride); });
-motionQuery.addEventListener("change", event => { if (state.motionOverride === null) setReduced(event.matches); });
-document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
-enterScene(0);
+showStep(0);
