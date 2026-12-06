@@ -129,545 +129,6 @@ function art(id, className = "") {
   </span>`;
 }
 
-function pair(name, closed, open) {
-  return `<span class="pair" data-part="${name}">${art(closed)}${art(open, "variant")}</span>`;
-}
-
-function desk(extra = "") {
-  return `<div class="workdesk ${extra}">
-    ${art("A001", "desk-body")}
-    <div class="front-window"><div data-part="panel" class="front-motion">${art("A002")}</div></div>
-  </div>`;
-}
-
-function track(name) {
-  return `<span class="track" aria-hidden="true" data-part="${name}">
-    <span class="dots" hidden><i></i><i></i><i></i></span></span>`;
-}
-
-function fileRows(names, id, className = "") {
-  return `<ul class="file-list ${className}">${names.map(name =>
-    `<li>${art(id)}<span>${name}</span></li>`).join("")}</ul>`;
-}
-
-function caption(primary, secondary = "") {
-  return `<div class="caption-band" data-part="scene-caption">${primary ? `<p>${primary}</p>` : ""}
-    ${secondary ? `<p class="qualifier">${secondary}</p>` : ""}</div>`;
-}
-
-function openingPair(key, familiar, role, title, source, relation, cue, sourceArt) {
-  return `<div class="example-pair" data-route="${key}">
-    <div class="map-top">
-      <div class="mapping-kicker"><span class="mapping-mark"></span>${role}</div>
-      <div class="mapped-title">
-        <h2 data-part="${key}-familiar">${familiar}</h2>
-        <h2 data-part="${key}-technical" hidden>${title}</h2>
-      </div>
-      <p class="familiar-caption" data-part="${key}-anchor" hidden>${familiar}</p>
-    </div>
-    <div class="objects">${art(cue, "familiar-object")}<span data-part="${key}-source-art" hidden>${art(sourceArt, "source-object")}</span></div>
-    <div class="source-caption" data-part="${key}-source" hidden>
-      <strong>${source}</strong><span>${relation}</span><p class="route-feedback" data-part="${key}-feedback" hidden>${feedback[key]}</p></div>
-  </div>`;
-}
-
-function sceneOne() {
-  return `<div class="board opening">
-    ${desk()}
-    <div class="mapping-pairs">
-      ${openingPair("public", "Paperclips", "Routine work", "Public-policy question", "Public rule", "Answer from policy", "A013", "A003")}
-      ${openingPair("own_data", "Large purchase", "More checks + evidence", "Own-data request", "Personal records", "Additional evidence required", "A014", "A008")}
-    </div>
-    <div class="request-rest">${art("A011", "tray")}</div>
-    <div class="choice-path" data-part="choice-path" hidden>${track("selection-track")}</div>
-    <div class="token-track"><span data-part="token" class="request-token" hidden>${art("A004")}</span></div>
-  </div>
-  ${caption("<strong>DSAR:</strong> a person asks for a copy of their own personal data.", "The demo prepares records. No purchase is made.")}`;
-}
-
-function sceneTwo() {
-  const responsibilities = ["Scope", "Risks", "Safeguards", "Workflow", "Recovery", "Evaluation"];
-  return `<div class="board process-board design-board">
-    ${desk("back-desk")}
-    <div class="process-grid design-grid">
-      <section class="zone sources-zone"><h2>Sources inform design</h2>
-        <div data-part="seed-sheets">${fileRows(seedFiles, "A010")}</div></section>
-      <section class="zone design-zone"><div class="zone-title">${art("A006", "inline-art")}<h2>Design responsibilities</h2></div>
-        <ol class="responsibilities">${responsibilities.map((s,i)=>`<li data-part="job-${i}"><span>${s}</span></li>`).join("")}</ol></section>
-      <section class="zone decision-zone" data-part="decision" hidden><h2>Human decision</h2>
-        <ul class="decisions"><li>ACCEPT</li><li>REVISE</li><li>HOLD</li></ul>
-        <p class="down-link">Packaging follows ACCEPT.</p><div class="conditional-box">Packaging</div></section>
-    </div>
-  </div>${caption("<strong>Job scope:</strong> what the assistant may and may not do. <strong>Guardrail:</strong> a rule or check that limits what may happen next.")}`;
-}
-
-function sceneThree() {
-  return `<div class="board process-board rules-board">
-    ${desk("back-desk")}
-    <div class="process-grid rules-grid">
-      <section class="zone rules-zone"><p class="source-ref">Prepared reference: cfg_v002.</p><h2>Standing rules</h2>
-        <div data-part="books">${fileRows(modules, "A006")}</div></section>
-      <div class="bridge-link" data-part="governs" hidden><p>Rules govern this work</p>${track("governs-track")}</div>
-      <section class="zone work-zone" data-part="current-work"><h2>Current work</h2><p>Select one active request.</p>
-        <div class="stacked-art">${art("A011", "work-tray")}<span data-part="active-case">${art("A004")}</span></div>
-        <p class="retained" data-part="prior-work" hidden><span class="paper-outline" aria-hidden="true"></span>Earlier work retained</p></section>
-    </div>
-  </div>${caption("<strong>Configuration:</strong> the selected version of instructions and standing files. Fresh Part 1 has a separate design and decision.", evidenceCaption)}`;
-}
-
-function sceneFour() {
-  return `<div class="board process-board policy-board">
-    ${desk("back-desk")}
-    <div class="process-grid public-grid">
-      <section class="zone policy-zone"><p class="question">Return window?</p>
-        <div class="policy-source" data-part="public-policy"><div class="placard">${art("A003")}<strong>RET-001</strong></div>
-        <blockquote>${policy}</blockquote></div>
-        <p class="paperclip-cue">${art("A013")}Paperclips: routine-work cue.</p></section>
-      <div class="bridge-link" data-part="reply-link" hidden><p>Supported by public policy</p>${track("policy-track")}</div>
-      <div class="reply-side" data-part="reply-and-records"><section class="zone reply-zone" data-part="reply" hidden>
-        ${art("A010", "reply-sheet")}<h2>Support reply</h2><p>${policy}</p></section>
-        <div class="closed-records">${art("A008")}<span>Personal records<span class="secondary-line">Closed</span></span></div></div>
-    </div>
-  </div>${caption("Fictional ExampleShop policy.", evidenceCaption)}`;
-}
-
-function sceneFive() {
-  return `<div class="board process-board intake-board" data-view="identify">
-    ${desk("back-desk")}
-    <div class="process-grid intake-grid">
-      <section class="zone intake-zone"><p class="source-ref">Locate the claimed account</p>
-        <div data-part="intake-envelope">${pair("intake-pair", "A004", "A005")}</div>
-        <h2 data-part="identified" hidden>Account identified</h2><p class="identify-caption" data-part="review-required" hidden>Evidence review is still required.</p></section>
-      <section class="zone receipt-zone" data-part="review-request" hidden><h2>Operator requests verification review</h2>
-        <div data-part="event" hidden><div class="event-heading">${art("A007")}<strong>Recorded verification event</strong></div>
-        <p>Evaluate supplied evidence</p>
-        <ul class="bindings"><li data-part="binding-0" hidden>This request</li><li data-part="binding-1" hidden>This person</li><li data-part="binding-2" hidden>Case time</li></ul></div></section>
-      <section class="zone requirements-zone" data-part="remaining" hidden><h2>Check remaining conditions</h2>
-        <ul class="condition-list"><li>Permitted scope</li><li>Record ownership</li><li>Source and version agreement</li></ul>
-        <div class="pending">${art("A010")}<strong>Decision + audit evidence: pending</strong></div>
-        <p>Preparation request still required.</p></section>
-    </div>
-    <div class="intake-records">${art("A008")}<span>Personal records <span class="record-state">Closed</span></span></div>
-  </div>
-  <div class="definition-strip" data-part="intake-definitions" hidden>
-    <p><strong>Recorded verification event:</strong> a supplied record of a verification outcome.</p>
-    <p data-part="scope-definition" hidden><strong>Data scope:</strong> permitted categories requested for this person.</p>
-    <p data-part="audit-definition" hidden><strong>Audit row:</strong> a row recording checks and outcome.</p>
-  </div>
-  ${caption("All 16 conditions remain required.", evidenceCaption)}`;
-}
-
-function candidate(name, id) {
-  return `<div class="candidate">${art(id)}<span><small>DRAFT</small><strong>${name}</strong></span></div>`;
-}
-
-function sceneSix() {
-  const familiar = [["A006","Approval policy"],["A007","Supporting evidence"],["A010","Decision draft"],["A012","Ledger draft"]];
-  return `<div class="signature board" data-view="desk">
-    ${desk()}
-    <div class="flecks" data-part="flecks" aria-hidden="true" hidden>${"<i></i>".repeat(12)}</div>
-    <div class="desk-labels" data-part="familiar">
-      ${familiar.map(([id,name])=>`<div><strong>${name}</strong>${art(id)}</div>`).join("")}
-    </div>
-    <div class="desk-records" data-part="desk-records">${art("A008")}<span>Personal records · Closed</span></div>
-
-    <div class="signature-grid">
-      <section class="sig-modules tech-surface" data-part="sources" hidden><h2>Rules govern work</h2>
-        ${fileRows(modules, "A006")}<p class="source-ref">Prepared reference: cfg_v002.</p></section>
-      <div class="sig-work">
-        <div class="sig-case tech-surface" data-part="operator" hidden>
-          <h2 class="operator-label"><span class="sequence-number">1</span>Request preparation</h2><p class="operator-text">Operator requests package preparation</p>
-          <div class="case-evidence" data-part="case-evidence" hidden>
-            ${pair("case-pair", "A004", "A005")}<strong>Current case</strong>${art("A007")}<span>Evidence supports the decision</span></div><div class="candidate-link" data-part="candidate-link" hidden>${track("candidate-track")}</div>
-        </div>
-        <section class="sig-candidates tech-surface" data-part="candidates" hidden>
-          <h2><span class="sequence-number">2</span>Draft and check decision/audit</h2>
-          <div class="candidate-row">${candidate("case_decision","A010")}${candidate("audit_log_entry","A012")}</div>
-        </section>
-        <section class="sig-checks tech-surface" data-part="checks" hidden><h2>Required checks</h2>
-          <div class="checks-link">Check candidates first${track("checks-track")}</div>
-          <ul class="check-list"><li>Check file structure</li><li>Compare content with sources</li></ul></section>
-      </div>
-      <section class="sig-output" aria-label="Records and internal review" data-part="result" hidden>
-        <div data-part="export" hidden>
-          <h2><span class="sequence-number">3</span>Generate and validate scoped export if supported</h2>
-          <p class="export-condition">Only if required checks are supported</p>
-          <p class="export-action">Generate and validate permitted records</p>
-          <p class="complete-caption">Complete only when all required conditions and checks are supported.</p>
-        </div>
-        <ol class="bundle-list" data-part="bundle" hidden>${bundle.map(s=>`<li>${s}</li>`).join("")}</ol>
-        <div class="record-station" data-part="record-station" hidden>
-          <div class="record-endpoint">${pair("record-pair","A008","A009")}<span data-part="record-label">Personal records · Closed</span></div>
-          <div class="record-transfer" data-part="transfer" hidden aria-hidden="true"><div class="sheet-run" data-part="sheets" hidden>${"<i></i>".repeat(3)}</div></div>
-          <div class="tray-caption" data-part="receiver" hidden>${art("A011")}<span>Internal review tray</span></div>
-        </div>
-        <p class="prepared" data-part="prepared" hidden>Prepared for review. Unsent.</p>
-      </section>
-      <aside class="sig-hold" data-part="hold" hidden><h2>If required validation is unavailable</h2>
-        <p>Required validation unavailable. Export withheld. Next: arrange the required checks and human review.</p></aside>
-      <p class="audit-limit" data-part="audit-limit" hidden>Generated audit evidence does not establish durable storage.</p>
-    </div>
-  </div>
-  <div class="signature-caption"><p data-part="export-definition" hidden><strong>Scoped export:</strong> permitted records and fields for the verified person and approved request.</p><p class="qualifier">${evidenceCaption}</p><p class="comparison-summary" data-part="comparison-summary" hidden>Conditional complete bundle and validation hold shown. No live outcome is selected.</p></div>`;
-}
-
-function sceneSeven() {
-  return `<div class="board process-board handoff-board">
-    ${desk("back-desk")}
-    <div class="handoff-grid">
-      <div class="later-case" data-part="later"><div class="stacked-art">${art("A011","work-tray")}${art("A004","later-envelope")}</div>
-        <div><strong>Later request</strong><p>Later, after ordinary work is inspected</p></div></div>
-      <section class="handoff-main" data-part="handoff" hidden><h2>Fresh builder conversation. Start with the two source files.</h2>
-        ${fileRows(seedFiles,"A010","seed-pair")}
-        <div class="live-route"><strong>Define the job</strong><span class="live-arrow" aria-hidden="true">→</span><strong>S1-Scope</strong></div>
-        <p>Sources → permitted job → evidence to inspect.</p></section>
-    </div>
-  </div>${caption("Later outcomes remain to be inspected.")}`;
-}
-
-// Each entry is a reading stop. Only navigation changes the selected stop.
-const scenes = [sceneOne, sceneTwo, sceneThree, sceneFour, sceneFive, sceneSix, sceneSeven];
-const sequence = [
-  [
-    { phase: "familiar", label: "Expense-approval desk", duration: 0 },
-    { phase: "mapping", label: "ExampleShop request types", duration: 560, anchor: "public-technical", through: "scene-caption" },
-    { phase: "public", label: "Public-policy question", duration: 600, anchor: "public-feedback" },
-    { phase: "own_data", label: "Own-data request", duration: 680, anchor: "own_data-feedback", through: "scene-caption" }
-  ],
-  [{ phase: "design", label: "Design and human decision", duration: 1700, anchor: "decision", through: "scene-caption" }],
-  [{ phase: "rules", label: "Standing rules and current work", duration: 1350, anchor: "current-work", through: "scene-caption" }],
-  [{ phase: "policy", label: "Public rule and support reply", duration: 1250, anchor: "reply-and-records", through: "scene-caption" }],
-  [
-    { phase: "identify", label: "Account identified", duration: 500 },
-    { phase: "review", label: "Recorded verification", duration: 1450, anchor: "review-request", through: "intake-definitions" },
-    { phase: "requirements", label: "Preparation requirements", duration: 650, anchor: "remaining", through: "scene-caption" }
-  ],
-  [
-    { phase: "desk", label: "Approval desk", duration: 0, anchor: "familiar", through: "desk-records" },
-    { phase: "sources", label: "Evidence connections", duration: 1950, anchor: "sources", through: "operator" },
-    { phase: "candidates", label: "Draft decision and audit", duration: 740, anchor: "candidates" },
-    { phase: "checks", label: "Required checks", duration: 700, anchor: "checks" },
-    { phase: "compare", label: "Conditional bundle and hold", duration: 1500, anchor: "result", through: "comparison-summary" }
-  ],
-  [{ phase: "handoff", label: "Live Part 1 handoff", duration: 1150, anchor: "handoff", through: "scene-caption" }]
-];
-const steps = sequence.flatMap((group, scene) => group.map((step, index) => ({
-  ...step, scene, number: index + 1, count: group.length
-})));
-const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const state = { index: -1, scene: -1, phase: "", frame: 0, epoch: 0, reduced: motionQuery.matches };
-let parts = {};
-let board;
-let routeCards = [];
-const clamp = n => Math.max(0, Math.min(1, n));
-const fraction = (time, start, duration) => clamp((time - start) / duration);
-
-// Sample the specified cubic-bezier(0.22, 1, 0.36, 1) at a time fraction.
-function ease(t) {
-  if (t === 0 || t === 1) return t;
-  let lo = 0, hi = 1;
-  for (let i = 0; i < 12; i++) {
-    const u = (lo + hi) / 2, v = 1 - u;
-    if (3 * v * v * u * .22 + 3 * v * u * u * .36 + u ** 3 < t) lo = u;
-    else hi = u;
-  }
-  return 1 - (1 - (lo + hi) / 2) ** 3;
-}
-
-function visible(name, show) {
-  const node = parts[name];
-  if (node.hidden === show) node.hidden = !show;
-}
-
-function arrive(name, time, start, duration, x = 0, y = 0) {
-  visible(name, time >= start);
-  if (time < start) return;
-  const progress = state.reduced ? 1 : fraction(time, start, duration);
-  const node = parts[name];
-  node.style.opacity = progress;
-  if (x || y) {
-    const offset = 1 - ease(progress);
-    node.style.transform = `translate(${x * offset}px,${y * offset}px)`;
-  }
-}
-
-function replacePair(name, progress) {
-  const [closed, open] = parts[name].children;
-  const amount = state.reduced ? Number(progress > 0) : progress;
-  closed.hidden = amount === 1;
-  open.hidden = amount === 0;
-  closed.style.opacity = 1 - amount;
-  open.style.opacity = amount;
-}
-
-function trace(name, progress) {
-  parts[name].style.setProperty("--trace", state.reduced ? 1 : clamp(progress));
-}
-
-function guideDots(name, progress, reverse = false) {
-  const dots = parts[name].firstElementChild;
-  dots.hidden = state.reduced || progress < 0 || progress >= 1;
-  if (dots.hidden) return;
-  Array.from(dots.children).forEach((dot, i) => {
-    const position = clamp((progress - i * .09) / .82);
-    dot.style.left = `${100 * (reverse ? 1 - position : position)}%`;
-  });
-}
-
-function fleckPositions(seed) {
-  const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
-  return Array.from({length: 12}, () => ({
-    x: 9 + random() * 82, y: 3 + random() * 12,
-    dx: (random() - .5) * 24, dy: 12 + random() * 28, angle: random() * 70 - 35
-  }));
-}
-const fleckLayout = fleckPositions(7001);
-
-function paperFlecks(time) {
-  const on = !state.reduced && time >= 350 && time < 1000;
-  visible("flecks", on);
-  if (!on) return;
-  const p = fraction(time, 350, 650);
-  Array.from(parts.flecks.children).forEach((fleck,i) => {
-    const f = fleckLayout[i];
-    fleck.style.left = `${f.x}%`;
-    fleck.style.top = `${f.y}px`;
-    fleck.style.opacity = Math.min(1, p * 8, (1 - p) * 5);
-    fleck.style.transform = `translate(${f.dx * p}px,${f.dy * p}px) rotate(${f.angle * p}deg)`;
-  });
-}
-
-function paintOpening(t) {
-  const { phase } = state;
-  const mappingTime = phase === "familiar" ? -1 : phase === "mapping" ? t : 560;
-  const mapped = mappingTime >= 0;
-  const crossfade = state.reduced ? Number(mapped) : fraction(mappingTime, 0, 560);
-  const selected = phase === "public" || phase === "own_data" ? phase : null;
-
-  for (const card of routeCards) {
-    const key = card.dataset.route;
-    visible(`${key}-familiar`, crossfade < 1);
-    parts[`${key}-familiar`].style.opacity = 1 - crossfade;
-    for (const label of ["technical", "anchor", "source", "source-art"]) {
-      arrive(`${key}-${label}`, mappingTime, 0, 560);
-    }
-    const covered = selected === key || (key === "public" && selected === "own_data");
-    visible(`${key}-feedback`, covered);
-    card.classList.toggle("selected", selected === key);
-  }
-  const left = selected === "public";
-  const progress = state.reduced ? 1 : fraction(t, 0, left ? 600 : 680);
-  const from = selected === "own_data" ? -1 : 0;
-  const to = left ? -1 : 1;
-  const position = selected ? from + (to - from) * ease(progress) : 0;
-  visible("token", mapped);
-  parts.token.style.setProperty("--token-position", position);
-  visible("choice-path", Boolean(selected));
-  parts["choice-path"].classList.toggle("left", left);
-  guideDots("selection-track", selected ? progress : -1, left);
-}
-
-function paintDesign(t) {
-  arrive("seed-sheets", t, 0, 450, -32);
-  for (let i = 0; i < 6; i++) arrive(`job-${i}`, t, (i < 3 ? 430 : 910) + (i % 3) * 60, 180);
-  arrive("decision", t, 1430, 270);
-}
-
-function paintRules(t) {
-  arrive("books", t, 0, 500, -26);
-  const bookRows = parts.books.querySelectorAll("li");
-  bookRows.forEach((row, index) => {
-    const distance = state.reduced ? 0 : 1 - ease(fraction(t, 0, 500));
-    row.style.transform = `translateY(${-16 * index * distance}px)`;
-  });
-  arrive("active-case", t, 590, 360, 30, -8);
-  arrive("governs", t, 955, 395);
-  arrive("prior-work", t, 955, 395);
-  trace("governs-track", (t - 955) / 395);
-  guideDots("governs-track", (t - 970) / 380);
-}
-
-function paintPolicy(t) {
-  arrive("public-policy", t, 0, 200);
-  arrive("reply-link", t, 300, 220);
-  trace("policy-track", (t - 300) / 530);
-  guideDots("policy-track", (t - 315) / 515);
-  arrive("reply", t, 830, 420, 24);
-}
-
-function paintIntake(t) {
-  const { phase } = state;
-  const intake = phase === "identify" ? t : 500;
-  const review = phase === "requirements" ? 1450 : phase === "review" ? t : -1;
-  const remaining = phase === "requirements" ? t : -1;
-  board.dataset.view = phase;
-  parts["intake-envelope"].style.transform = `translateX(${state.reduced ? 0 : -40 * (1 - ease(fraction(intake, 0, 500)))}px)`;
-  replacePair("intake-pair", fraction(intake, 0, 500));
-  arrive("identified", intake, 250, 250);
-  arrive("review-required", phase === "identify" ? intake : -1, 250, 250);
-  arrive("review-request", review, 0, 250);
-  arrive("event", review, 380, 320);
-  for (let i = 0; i < 3; i++) arrive(`binding-${i}`, review, 380 + i * 350, 320);
-  arrive("intake-definitions", review, 380, 260);
-  for (const name of ["remaining", "scope-definition", "audit-definition"]) arrive(name, remaining, 0, 650);
-}
-
-function paintSignature(t) {
-  const { phase } = state;
-  const source = phase === "desk" ? -1 : phase === "sources" ? t : 1950;
-  const drafts = phase === "candidates" ? t : ["checks", "compare"].includes(phase) ? 740 : -1;
-  const checks = phase === "compare" ? 700 : phase === "checks" ? t : -1;
-  const output = phase === "compare" ? t : -1;
-  board.dataset.view = phase === "desk" ? "desk" : source < 1330 ? "opening" : "mapped";
-
-  const panelShift = fraction(source, 300, 900);
-  parts.panel.style.transform = `translateY(${state.reduced ? 0 : 120 * ease(panelShift)}px)`;
-  parts.panel.style.opacity = state.reduced ? Number(source < 300) : 1 - fraction(source, 950, 250);
-  visible("familiar", source < 1330);
-  visible("desk-records", source < 1330);
-  paperFlecks(source);
-
-  arrive("operator", source, 0, 250);
-  arrive("sources", source, 1330, 620, -32);
-  arrive("case-evidence", source, 1330, 550);
-  replacePair("case-pair", fraction(source, 1330, 440));
-  visible("candidate-link", drafts >= 0);
-  trace("candidate-track", drafts / 400);
-  arrive("candidates", drafts, 0, 740);
-  arrive("audit-limit", drafts, 0, 520);
-  arrive("checks", checks, 0, 700);
-  guideDots("checks-track", checks / 700);
-
-  visible("result", source >= 1330);
-  visible("record-station", source >= 1330);
-  replacePair("record-pair", fraction(output, 180, 440));
-  const recordText = output < 180 ? "Personal records · Closed" : "Permitted records";
-  if (parts["record-label"].textContent !== recordText) parts["record-label"].textContent = recordText;
-  for (const name of ["export", "receiver", "transfer"]) visible(name, output >= 0);
-
-  // The written condition appears before the sheets travel to the internal tray.
-  const moving = !state.reduced && output >= 200 && output < 900;
-  visible("sheets", moving);
-  if (moving) Array.from(parts.sheets.children).forEach((sheet, i) => {
-    const progress = fraction(output, 200 + i * 60, 580);
-    sheet.style.left = `${ease(progress) * 90}%`;
-    sheet.style.opacity = Math.min(1, progress * 8, (1 - progress) * 8);
-  });
-  for (const name of ["bundle", "prepared", "hold", "comparison-summary"]) arrive(name, output, 950, 550);
-  arrive("export-definition", output, 0, 200);
-}
-
-function paintHandoff(t) {
-  arrive("later", t, 0, 250);
-  arrive("handoff", t, 610, 540);
-}
-
-const painters = [paintOpening, paintDesign, paintRules, paintPolicy, paintIntake, paintSignature, paintHandoff];
-const lecture = byId("lecture");
-const host = byId("scene");
-const presentation = lecture.querySelector(".presentation");
-
-function cancelAnimation() {
-  state.epoch++;
-  if (state.frame) window.cancelAnimationFrame?.(state.frame);
-  state.frame = 0;
-}
-
-function mountScene(index) {
-  const content = lesson[index];
-  byId("context").textContent = content.context;
-  byId("orientation").hidden = index === 0;
-  byId("headline").textContent = content.title;
-  byId("takeaway").textContent = content.premise;
-  byId("progress-text").textContent = `Scene ${index + 1} of ${scenes.length}`;
-  byId("progress-track").innerHTML = scenes.map((_, i) =>
-    `<i class="${i === index ? "current" : i < index ? "visited" : ""}"></i>`).join("");
-  host.innerHTML = scenes[index]();
-  board = host.firstElementChild;
-  routeCards = board.querySelectorAll(".example-pair");
-  parts = Object.fromEntries(Array.from(host.querySelectorAll("[data-part]"), el => [el.dataset.part, el]));
-  updateNotes(index);
-}
-
-function updateNavigation(step) {
-  const next = steps[state.index + 1];
-  byId("previous").setAttribute("aria-disabled", String(state.index === 0));
-  byId("next").setAttribute("aria-disabled", String(!next));
-  byId("step-title").textContent = step.label;
-  byId("step-count").hidden = step.count < 2;
-  byId("step-count").textContent = `${step.number} of ${step.count}`;
-  byId("step-cue").textContent = next ? `Up next · ${next.label}` : "Ready to switch to the live demonstration.";
-  host.dataset.scene = `S00${step.scene + 1}`;
-  host.dataset.phase = step.phase;
-}
-
-// On short displays, bring the newly revealed material into the scroll pane.
-function revealInView(step) {
-  if (!step.anchor) return;
-  const start = parts[step.anchor].getBoundingClientRect();
-  const end = step.through ? parts[step.through].getBoundingClientRect() : start;
-  const pane = lecture.getBoundingClientRect();
-  const inset = 12;
-  const bottom = Math.max(start.bottom, end.bottom);
-  const available = pane.height - 2 * inset;
-  let scroll = lecture.scrollTop;
-  if (bottom - start.top > available || start.top < pane.top + inset) {
-    scroll += start.top - pane.top - inset;
-  } else if (bottom > pane.bottom - inset) {
-    scroll += bottom - pane.bottom + inset;
-  }
-  const stageEnd = presentation.offsetHeight;
-  const maxScroll = Math.max(0, stageEnd - lecture.clientHeight);
-  const wanted = Math.min(scroll, maxScroll);
-
-  // On a short wide display, align to the beginning of the diagram if
-  // shifting just enough would cut the last line of the scene heading.
-  const boardTop = board.getBoundingClientRect().top + lecture.scrollTop - pane.top;
-  const headlineTop = byId("headline").getBoundingClientRect().top + lecture.scrollTop - pane.top;
-  const preferBoard = pane.width >= 901 && wanted > headlineTop && boardTop + pane.height >= stageEnd;
-  lecture.scrollTop = preferBoard ? boardTop - inset : Math.max(0, wanted);
-}
-
-function settleStep(step, originalScroll = lecture.scrollTop) {
-  cancelAnimation();
-  painters[state.scene](step.duration);
-  host.dataset.playback = "settled";
-  if (Math.abs(lecture.scrollTop - originalScroll) < 2) revealInView(step);
-  const description = `Scene ${step.scene + 1} of ${scenes.length}. ${lesson[step.scene].title} ${step.label}.`;
-  byId("announcement").textContent = description;
-}
-
-function showStep(index, forward = false) {
-  const step = steps[index];
-  if (!step || index === state.index) return;
-  cancelAnimation();
-  const sceneChanged = state.scene !== step.scene;
-  state.index = index;
-  state.scene = step.scene;
-  state.phase = step.phase;
-  if (sceneChanged) mountScene(step.scene);
-  if (sceneChanged || !step.anchor ||
-      lecture.scrollTop >= presentation.offsetHeight - 24) {
-    lecture.scrollTop = 0;
-  }
-  updateNavigation(step);
-  if (!forward || state.reduced || !step.duration || !window.requestAnimationFrame) return settleStep(step);
-
-  host.dataset.playback = "playing";
-  painters[step.scene](0);
-  const originalScroll = lecture.scrollTop;
-  const epoch = state.epoch;
-  const start = performance.now();
-  function tick(now) {
-    if (epoch !== state.epoch) return;
-    const elapsed = Math.max(0, now - start);
-    if (elapsed >= step.duration) return settleStep(step, originalScroll);
-    painters[step.scene](elapsed);
-    state.frame = requestAnimationFrame(tick);
-  }
-  state.frame = requestAnimationFrame(tick);
-}
-
 const sceneNotes = [
   "Ask the group: Which request needs personal records? The own-data request does. The public question uses RET-001.",
   "The fresh Part 1 design is design_live_v002 / live_002. Its proposed configuration is cfg_live_v002.",
@@ -678,26 +139,535 @@ const sceneNotes = [
   "Open a fresh ordinary ChatGPT builder conversation outside the employee Project. Attach only the two src_v002 seed files. Use Prompt 1 in the instructor runbook and inspect S1-Scope. If the live demonstration is unavailable, say: “The live demonstration is unavailable right now. This bridge shows the planned workflow. We have not observed a live result.”"
 ];
 
-function updateNotes(index) {
-  const notes = lesson[index];
-  byId("notes-body").innerHTML = `<div class="notes-script"><h3>Presenter script</h3>${notes.script.map(p=>`<p>${p}</p>`).join("")}</div>
-    <aside><h3>Advance cue</h3><p>${notes.cue}</p><h3>Reading hold</h3><p>${notes.hold}</p>
-    ${sceneNotes[index] ? `<p>${sceneNotes[index]}</p>` : ""}
-    <p>${particleNote}</p></aside>`;
+const orientation = "Part 1: design → Part 2: inspect work → Human decision";
+
+function escapeText(value) {
+  return value.replace(/[&<>"]/g, character => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character]
+  ));
 }
 
-document.addEventListener("error", event => {
-  const img = event.target;
+function paragraph(text, { label = "", style = "" } = {}) {
+  return { text, label, style };
+}
+
+function illustration(html) {
+  return { html };
+}
+
+function panel(title, blocks, { tone = "", number = "", layout = "" } = {}) {
+  return { title, blocks, tone, number, layout };
+}
+
+function step(phase, label, panels, { intro = false, layout = "", effect = "" } = {}) {
+  return { phase, label, panels, intro, layout, effect };
+}
+
+function files(names, id) {
+  return names.map(name => illustration(
+    `<div class="file-row">${art(id)}<span>${escapeText(name)}</span></div>`
+  ));
+}
+
+function chips(labels, className) {
+  return illustration(`<ul class="chips ${className}">${labels.map(label =>
+    `<li>${escapeText(label)}</li>`).join("")}</ul>`);
+}
+
+function character(id, label) {
+  return illustration(`<div class="character">${art(id)}<span>${escapeText(label)}</span></div>`);
+}
+
+function trayRequest(label) {
+  return illustration(`<div class="character"><span class="stacked-tray">${art("A011")}${art("A004", "envelope")}</span>
+    <span>${escapeText(label)}</span></div>`);
+}
+
+function matchedPair(closed, open) {
+  return `<span class="matched-pair">${art(open, "open")}${art(closed, "closed")}</span>`;
+}
+
+function deskArt({ open = false, objects = [] } = {}) {
+  return `<div class="desk-art${open ? " is-open" : ""}">
+    <div class="desk-figure">
+      <div class="desk-objects">${objects.map(([id, label]) =>
+        `<div>${art(id)}<strong>${escapeText(label)}</strong></div>`).join("")}</div>
+      <div class="workdesk">
+        ${art("A001", "desk-body")}
+        <div class="front-window"><div class="front-motion">${art("A002")}</div></div>
+        ${open ? `<span class="flecks" aria-hidden="true">${Array.from({ length: 9 }, (_, i) =>
+          `<i style="--x:${12 + (i * 71 % 79)}%;--rise:${18 + (i * 19 % 54)}px;--tilt:${i % 2 ? 17 : -20}deg"></i>`).join("")}</span>` : ""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function route(name, origin, source, asset) {
+  return panel(name, [
+    paragraph(origin, { style: "quiet" }),
+    character(asset, source)
+  ]);
+}
+
+function requestPath(destination) {
+  return illustration(`<div class="request-flow">${art("A004")}<span class="request-track" aria-hidden="true"><i></i><i></i><i></i></span>${art(destination)}</div>`);
+}
+
+const publicRoute = "Public-policy question";
+const privateRoute = "Own-data request";
+const pending = "Decision + audit evidence: pending";
+const draftNames = [["A010", "case_decision"], ["A012", "audit_log_entry"]];
+
+const teaching = [
+  [
+    step("familiar", "Expense-approval desk", [
+      panel("", [
+        illustration(deskArt({ objects: [["A013", "Paperclips"], ["A014", "Large purchase"]] })),
+        chips(["Routine work", "More checks + evidence"], "analogy-chips")
+      ], { layout: "art-panel" }),
+      panel("", [paragraph("The demo prepares records. No purchase is made.", { style: "quiet" })], { layout: "plain" })
+    ], { intro: true, layout: "stack" }),
+    step("mapping", "ExampleShop request types", [
+      route(publicRoute, "Paperclips · Routine work", "Public rule", "A003"),
+      route(privateRoute, "Large purchase · More checks + evidence", "Personal records", "A008"),
+      panel("", [paragraph("a person asks for a copy of their own personal data.", { label: "DSAR:" })], { layout: "plain wide" })
+    ]),
+    step("public", publicRoute, [
+      panel("Answer from policy", [
+        requestPath("A003"),
+        paragraph("Public rule"),
+        paragraph(feedback.public, { style: "callout" })
+      ], { tone: "blue" })
+    ], { effect: "route" }),
+    step("own_data", privateRoute, [
+      panel("Additional evidence required", [
+        requestPath("A008"),
+        paragraph("Personal records"),
+        paragraph(feedback.own_data, { style: "callout" })
+      ], { tone: "amber" })
+    ], { effect: "route" })
+  ],
+  [
+    step("design", "Design responsibilities", [
+      panel("Sources inform design", files(seedFiles, "A010"), { tone: "blue" }),
+      panel("Design responsibilities", [
+        chips(["Scope", "Risks", "Safeguards", "Workflow", "Recovery", "Evaluation"], "responsibilities")
+      ]),
+      panel("", [paragraph(orientation, { style: "quiet" })], { layout: "plain wide" })
+    ], { intro: true }),
+    step("decision", "Human decision", [
+      panel("The design remains proposed", [
+        chips(["ACCEPT", "REVISE", "HOLD"], "choices"),
+        paragraph("Packaging follows ACCEPT."),
+        paragraph("Packaging", { style: "outline" })
+      ], { tone: "amber" }),
+      panel("Design terms", [
+        paragraph("what the assistant may and may not do.", { label: "Job scope:" }),
+        paragraph("a rule or check that limits what may happen next.", { label: "Guardrail:" })
+      ])
+    ])
+  ],
+  [
+    step("rules", "Standing rules and current work", [
+      panel("Standing rules", [
+        paragraph("Prepared reference: cfg_v002.", { style: "key" }),
+        ...files(modules, "A006")
+      ], { tone: "green" }),
+      panel("Current work", [
+        paragraph("Rules govern this work", { style: "key" }),
+        trayRequest("Select one active request."),
+        paragraph("Earlier work retained")
+      ], { tone: "blue" }),
+      panel("", [
+        paragraph("the selected version of instructions and standing files.", { label: "Configuration:" }),
+        paragraph("Fresh Part 1 has a separate design and decision."),
+        paragraph(evidenceCaption, { style: "quiet" })
+      ], { layout: "plain wide" })
+    ], { intro: true })
+  ],
+  [
+    step("policy", "Public rule and support reply", [
+      panel("Return window?", [
+        character("A003", "RET-001"),
+        paragraph(policy, { style: "quote" }),
+        character("A013", "Paperclips: routine-work cue.")
+      ], { tone: "blue" }),
+      panel("Support reply", [
+        paragraph("Supported by public policy", { style: "key" }),
+        paragraph(policy),
+        character("A008", "Personal records · Closed")
+      ]),
+      panel("", [
+        paragraph("Fictional ExampleShop policy.", { style: "quiet" }),
+        paragraph(evidenceCaption, { style: "quiet" })
+      ], { layout: "plain wide" })
+    ], { intro: true })
+  ],
+  [
+    step("identify", "Account identified", [
+      panel("Account identified", [
+        illustration(`<div class="character">${matchedPair("A004", "A005")}<span>Locate the claimed account</span></div>`),
+        paragraph("Evidence review is still required.")
+      ], { tone: "blue" }),
+      panel("Personal records", [
+        character("A008", "Closed"),
+        paragraph("All 16 conditions remain required."),
+        paragraph(evidenceCaption, { style: "quiet" })
+      ])
+    ], { intro: true, effect: "envelope" }),
+    step("review", "Recorded verification", [
+      panel("Operator requests verification review", [
+        character("A007", "Recorded verification event"),
+        paragraph("Evaluate supplied evidence", { style: "key" }),
+        chips(["This request", "This person", "Case time"], "bindings")
+      ], { tone: "green" }),
+      panel("Verification term", [
+        paragraph("a supplied record of a verification outcome.", { label: "Recorded verification event:" })
+      ])
+    ]),
+    step("requirements", "Preparation requirements", [
+      panel("Check remaining conditions", [
+        chips(["Permitted scope", "Record ownership", "Source and version agreement"], "conditions"),
+        paragraph(pending, { style: "callout" }),
+        paragraph("Preparation request still required.")
+      ], { tone: "amber" }),
+      panel("Preparation terms", [
+        paragraph("permitted categories requested for this person.", { label: "Data scope:" }),
+        paragraph("a row recording checks and outcome.", { label: "Audit row:" })
+      ])
+    ])
+  ],
+  [
+    step("desk", "Approval desk", [
+      panel("", [
+        illustration(deskArt({ objects: [["A006", "Approval policy"], ["A007", "Supporting evidence"], ["A010", "Decision draft"], ["A012", "Ledger draft"]] })),
+        character("A008", "Personal records · Closed")
+      ], { layout: "art-panel" })
+    ], { intro: true, layout: "stack" }),
+    step("open", "Open the approval desk", [
+      panel("Request preparation", [
+        paragraph("Operator requests package preparation", { style: "key" }),
+        illustration(deskArt({ open: true }))
+      ], { number: "1", tone: "blue", layout: "art-panel" })
+    ], { layout: "stack", effect: "open-desk" }),
+    step("sources", "Evidence connections", [
+      panel("Rules govern work", [
+        paragraph("Prepared reference: cfg_v002.", { style: "key" }),
+        ...files(modules, "A006")
+      ], { tone: "green" }),
+      panel("Current case", [
+        illustration(`<div class="character">${art("A005")}<span>Operator requests package preparation</span></div>`),
+        character("A007", "Evidence supports the decision"),
+        character("A008", "Personal records · Closed")
+      ], { tone: "blue" })
+    ]),
+    step("candidates", "Draft decision and audit", [
+      panel("Draft and check decision/audit", draftNames.map(([id, label]) => illustration(
+        `<div class="character draft">${art(id)}<div><span>DRAFT</span><strong>${label}</strong></div></div>`
+      )), { number: "2", tone: "blue" }),
+      panel("Audit evidence", [
+        paragraph("Generated audit evidence does not establish durable storage.")
+      ])
+    ]),
+    step("checks", "Required checks", [
+      panel("Check candidates first", [
+        chips(["Check file structure", "Compare content with sources"], "conditions")
+      ], { tone: "green" })
+    ]),
+    step("compare", "Conditional bundle and hold", [
+      panel("Generate and validate scoped export if supported", [
+        paragraph("Only if required checks are supported", { style: "key" }),
+        paragraph("Generate and validate permitted records"),
+        paragraph("permitted records and fields for the verified person and approved request.", { label: "Scoped export:" }),
+        illustration(`<div class="transfer"><div>${matchedPair("A008","A009")}<span>Permitted records</span></div><span class="transfer-path" aria-hidden="true"><i></i><i></i><i></i></span><div>${art("A011")}<span>Internal review tray</span></div></div>`)
+      ], { number: "3", tone: "blue" }),
+      panel("Bundle contents", [
+        paragraph("Complete only when all required conditions and checks are supported."),
+        ...bundle.map((name, index) => illustration(
+          `<div class="bundle-item"><span>${index + 1}</span><strong>${name}</strong></div>`
+        )),
+        paragraph("Prepared for review. Unsent.", { style: "key" })
+      ]),
+      panel("If required validation is unavailable", [
+        paragraph("Required validation unavailable. Export withheld. Next: arrange the required checks and human review."),
+        paragraph("Conditional complete bundle and validation hold shown. No live outcome is selected.", { style: "quiet" }),
+        paragraph(evidenceCaption, { style: "quiet" })
+      ], { tone: "amber" })
+    ], { effect: "export", layout: "comparison" })
+  ],
+  [
+    step("handoff", "Live Part 1 handoff", [
+      panel("Later request", [
+        trayRequest("Later, after ordinary work is inspected"),
+        paragraph("Later outcomes remain to be inspected.", { style: "quiet" })
+      ]),
+      panel("Fresh builder conversation. Start with the two source files.", [
+        ...files(seedFiles, "A010"),
+        chips(["Define the job", "S1-Scope"], "prompt"),
+        paragraph("Sources → permitted job → evidence to inspect.", { style: "key" })
+      ], { tone: "blue" })
+    ], { intro: true })
+  ]
+];
+
+function notesFor(scene) {
+  const record = lesson[scene];
+  return {
+    ...step("notes", "Presenter notes", [
+      panel("Presenter script", record.script.map(text => paragraph(text)), { tone: "blue" }),
+      panel("Advance cue and reading hold", [
+        paragraph(record.cue, { label: "Advance cue" }),
+        paragraph(record.hold, { label: "Reading hold" })
+      ]),
+      panel("Reference notes", [
+        ...[sceneNotes[scene], particleNote].filter(Boolean).map(text => paragraph(text))
+      ])
+    ], { layout: "notes" }),
+    scene,
+    notes: true
+  };
+}
+
+const sequence = [
+  ...teaching.flatMap((group, scene) => group.map(item => ({ ...item, scene }))),
+  ...lesson.map((_, scene) => notesFor(scene))
+];
+
+const host = byId("scene");
+const measure = byId("measure");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let pages = [];
+let current = 0;
+let layoutSize = "";
+let motionTimer = 0;
+
+function renderBlock(block) {
+  if (block.html) return block.html;
+  const label = block.label ? `<strong>${escapeText(block.label)}</strong> ` : "";
+  return `<p class="copy ${block.style}">${label}${escapeText(block.text)}</p>`;
+}
+
+function renderPanel(item) {
+  const number = item.number ? `<span class="sequence-number">${item.number}</span>` : "";
+  const title = item.title ? `<h2>${number}${escapeText(item.title)}</h2>` : "";
+  return `<section class="panel ${item.tone} ${item.layout}">${title}<div class="panel-body">
+    ${item.blocks.map(renderBlock).join("")}
+  </div></section>`;
+}
+
+function frameTitle(item, first) {
+  return first && (item.notes || item.intro) ? lesson[item.scene].title : item.label;
+}
+
+function renderFrame(item, panels, first, compact = false) {
+  const record = lesson[item.scene];
+  const intro = item.intro && first;
+  const context = item.notes ? (first ? "Presenter notes" : "")
+    : intro || record.context === "Preview: Part 2" ? record.context : "";
+  return `<article class="frame ${compact ? "compact" : ""}" data-effect="${item.effect}" data-format="${item.layout}" aria-label="${escapeText(frameTitle(item, first))}">
+    <header class="frame-header">
+      ${context ? `<p class="context">${escapeText(context)}</p>` : ""}
+      <h1>${escapeText(frameTitle(item, first))}</h1>
+      ${intro ? `<p class="premise">${escapeText(record.premise)}</p>` : ""}
+    </header>
+    ${panels.length ? `<div class="panel-set" data-count="${panels.filter(group => !group.layout.includes("wide")).length}">
+      ${panels.map(renderPanel).join("")}
+    </div>` : ""}
+  </article>`;
+}
+
+function splitText(block, fits) {
+  const words = [...block.text.matchAll(/\s+/g)]
+    .map(match => match.index + match[0].length)
+    .filter(point => point < block.text.length);
+  function lastFit(points) {
+    let start = 0;
+    let end = points.length - 1;
+    let cutoff = 0;
+    while (start <= end) {
+      const middle = Math.floor((start + end) / 2);
+      const candidate = points[middle];
+      if (fits({ ...block, text: block.text.slice(0, candidate) })) {
+        cutoff = candidate;
+        start = middle + 1;
+      } else {
+        end = middle - 1;
+      }
+    }
+    return cutoff;
+  }
+  let cutoff = lastFit(words);
+  if (!cutoff) {
+    // A long unbroken identifier can continue without losing a character.
+    let offset = 0;
+    const characters = [...block.text.slice(0, words[0] || block.text.length)]
+      .map(character => (offset += character.length)).filter(point => point < block.text.length);
+    cutoff = lastFit(characters);
+  }
+  if (!cutoff) return null;
+  const head = { ...block, text: block.text.slice(0, cutoff), end: block.start + cutoff };
+  const tail = { ...block, text: block.text.slice(cutoff), label: "", start: head.end };
+  return [head, tail];
+}
+
+function textAlternative(html) {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  return [...template.content.querySelectorAll("span, strong, li")]
+    .filter(node => !node.children.length && node.textContent.trim())
+    .map(node => node.textContent.trim()).join(" · ");
+}
+
+// Measure complete panels first. A panel that exceeds a whole screen can
+// continue between blocks, or between words in a single long paragraph.
+function paginate(item, available) {
+  let first = true;
+  const result = [];
+  const fits = (panels, compact = false) => {
+    measure.innerHTML = renderFrame(item, panels, first, compact);
+    return measure.firstElementChild.getBoundingClientRect().height <= available;
+  };
+  const queue = item.panels.map((group, index) => ({
+    ...group,
+    blocks: group.blocks.map((block, position) => ({
+      ...block, id: `${index}:${position}`, start: 0, end: block.text?.length || 0
+    }))
+  }));
+
+  while (queue.length) {
+    const panels = [];
+    let compact = false;
+    while (queue.length && fits([...panels, queue[0]])) {
+      panels.push(queue.shift());
+    }
+    if (queue.length && available < 545 && fits([...panels, queue[0]], true)) {
+      compact = true;
+      do panels.push(queue.shift());
+      while (queue.length && fits([...panels, queue[0]], true));
+    }
+
+    if (!panels.length) {
+      const group = queue[0];
+      const part = { ...group, blocks: [] };
+      while (group.blocks.length && fits([{ ...part, blocks: [...part.blocks, group.blocks[0]] }])) {
+        part.blocks.push(group.blocks.shift());
+      }
+      if (!part.blocks.length) {
+        let block = group.blocks[0];
+        const fitsBlock = piece => fits([{ ...part, blocks: [piece] }], true);
+        if (fitsBlock(block)) {
+          compact = true;
+          part.blocks.push(group.blocks.shift());
+        } else if (item.intro && first) {
+          // Let an introductory heading use its own screen on very short displays.
+          result.push({ item, panels: [], first, compact: true });
+          first = false;
+          continue;
+        } else {
+          if (!block.text) {
+            const alternative = textAlternative(block.html);
+            block = { ...block, ...paragraph(alternative), html: "", end: alternative.length };
+          }
+          const split = fitsBlock(block) ? [block] : splitText(block, fitsBlock);
+          if (!split) {
+            // The smallest useful layout still presents the block and its label.
+            part.blocks.push(block);
+            group.blocks.shift();
+          } else {
+            part.blocks.push(split[0]);
+            if (split[1]) group.blocks[0] = split[1];
+            else group.blocks.shift();
+          }
+          compact = true;
+        }
+      }
+      panels.push(part);
+      if (!group.blocks.length) queue.shift();
+    }
+    result.push({ item, panels, first, compact });
+    first = false;
+  }
+  return result;
+}
+
+function endMotion() {
+  window.clearTimeout(motionTimer);
+  host.firstElementChild?.classList.remove("entering");
+  host.dataset.playback = "settled";
+}
+
+function showPage(index, animate = false) {
+  const page = pages[index];
+  if (!page) return;
+  endMotion();
+  current = index;
+  const { item, panels, first, compact } = page;
+  const next = pages[current + 1];
+  host.innerHTML = renderFrame(item, panels, first, compact);
+  host.dataset.scene = `S00${item.scene + 1}`;
+  host.dataset.phase = item.phase;
+  host.dataset.page = String(current + 1);
+  host.dataset.notes = String(Boolean(item.notes));
+
+  const progress = item.notes ? "Notes" : "Scene";
+  byId("progress-text").textContent = `${progress} ${item.scene + 1} of ${lesson.length}`;
+  for (const [index, marker] of Array.from(byId("progress-track").children).entries()) {
+    marker.className = index === item.scene ? "current" : index < item.scene ? "visited" : "";
+  }
+  byId("step-count").textContent = `${item.notes ? "Notes page" : "Step"} ${page.position} of ${page.total}`;
+  const nextLabel = next?.item.notes ? "Presenter notes" : next?.item.label;
+  byId("step-cue").textContent = nextLabel ? `Up next · ${nextLabel}` : "End of presenter notes";
+  byId("previous").setAttribute("aria-disabled", String(current === 0));
+  byId("next").setAttribute("aria-disabled", String(!next));
+  byId("announcement").textContent = `${progress} ${item.scene + 1} of ${lesson.length}. ${frameTitle(item, first)}. ${page.position} of ${page.total}.`;
+
+  if (animate && !item.notes && !reducedMotion.matches) {
+    host.dataset.playback = "entering";
+    host.firstElementChild.classList.add("entering");
+    motionTimer = window.setTimeout(endMotion, item.effect ? 1090 : 340);
+  }
+}
+
+function reflow() {
+  const size = `${measure.clientWidth}x${measure.clientHeight}`;
+  if (size === layoutSize || !measure.clientHeight || !measure.clientWidth) return;
+  layoutSize = size;
+  const previous = pages[current];
+  const anchor = previous?.panels[0]?.blocks[0];
+  pages = sequence.flatMap(item => paginate(item, measure.clientHeight));
+  measure.replaceChildren();
+
+  const counts = new Map();
+  for (const page of pages) {
+    const key = `${page.item.scene}:${Boolean(page.item.notes)}`;
+    if (!counts.has(key)) counts.set(key, []);
+    counts.get(key).push(page);
+  }
+  for (const group of counts.values()) {
+    group.forEach((page, index) => {
+      page.position = index + 1;
+      page.total = group.length;
+    });
+  }
+
+  const firstMatch = previous ? pages.findIndex(page => page.item === previous.item) : 0;
+  const exact = anchor ? pages.findIndex(page => page.item === previous.item &&
+    page.panels.some(group => group.blocks.some(block => block.id === anchor.id &&
+      (block.start === anchor.start || block.start < anchor.start && block.end > anchor.start)))) : -1;
+  showPage(Math.max(0, exact < 0 ? firstMatch : exact));
+}
+
+function showMissingImage(img) {
   if (!(img instanceof HTMLImageElement) || !img.closest(".art")) return;
   img.hidden = true;
   img.parentElement.classList.add("missing");
   img.nextElementSibling.hidden = false;
-}, true);
+}
 
-byId("previous").addEventListener("click", () => showStep(state.index - 1));
-byId("next").addEventListener("click", () => showStep(state.index + 1, true));
-motionQuery.addEventListener("change", event => {
-  state.reduced = event.matches;
-  if (state.reduced && state.frame) settleStep(steps[state.index]);
-});
-showStep(0);
+document.addEventListener("error", event => showMissingImage(event.target), true);
+byId("previous").addEventListener("click", () => showPage(current - 1));
+byId("next").addEventListener("click", () => showPage(current + 1, true));
+reducedMotion.addEventListener("change", endMotion);
+if (typeof ResizeObserver === "function") new ResizeObserver(reflow).observe(host);
+else window.addEventListener("resize", reflow);
+reflow();

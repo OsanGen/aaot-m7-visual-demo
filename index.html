@@ -7,56 +7,47 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>ExampleShop: From Request to Review</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
-  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-book" viewBox="0 0 24 24"><path d="M3 4.5c3-1.3 6-1 9 1 3-2 6-2.3 9-1v14c-3-1.3-6-1-9 1-3-2-6-2.3-9-1zM12 5.5v14"/></symbol>
     <symbol id="icon-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
     <symbol id="icon-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="icon-notes" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8.5 8h7m-7 4h7m-7 4H13"/></symbol>
-    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></symbol>
   </svg>
   <div class="lesson-shell">
-    <main class="lecture" id="lecture" tabindex="0" aria-label="ExampleShop lesson and presenter notes">
-      <div class="presentation">
-        <header class="topbar">
-          <div class="topbar-inner">
-            <div class="lesson-id"><span class="book-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span><span>Module 7</span></div>
-            <span class="course-title">ExampleShop: From Request to Review</span>
-            <div class="progress"><span id="progress-text">Scene 1 of 7</span><span id="progress-track" aria-hidden="true"></span></div>
-          </div>
-        </header>
-        <div class="page stage">
-          <header class="intro">
-            <div class="meta-row"><span id="context" class="context"></span><span id="orientation" hidden>Part 1: design <span>→</span> Part 2: inspect work <span>→</span> Human decision</span></div>
-            <h1 id="headline">From approval rules to the demo.</h1>
-            <p id="takeaway">Different work needs different checks.</p>
-          </header>
-          <section id="scene" aria-labelledby="headline"></section>
-          <noscript><p>Enable JavaScript in this browser to run the seven-scene visualization.</p></noscript>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="book-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span>
+        <div class="course">
+          <span class="module">Module 7</span>
+          <span class="course-title">ExampleShop: From Request to Review</span>
+        </div>
+        <div class="progress">
+          <span id="progress-text">Scene 1 of 7</span>
+          <span id="progress-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
-      <section class="page notes" aria-labelledby="notes-title">
-        <h2 id="notes-title"><svg class="icon" aria-hidden="true"><use href="#icon-notes"/></svg>Presenter notes</h2>
-        <div id="notes-body"></div>
-      </section>
+    </header>
+    <main class="stage">
+      <div class="frame-host" id="scene"></div>
+      <div class="frame-host" id="measure" aria-hidden="true" inert></div>
+      <noscript>Enable JavaScript to run the seven-scene visualization.</noscript>
     </main>
     <nav class="transport" aria-label="Presentation controls">
       <div class="transport-inner">
-        <div class="step-info">
-          <div class="step-heading"><p id="step-title">Expense-approval desk</p><p id="step-count" hidden></p></div>
-          <p id="step-cue">Up next · ExampleShop request types</p>
+        <div class="position">
+          <p id="step-count">Step 1</p>
+          <p id="step-cue"></p>
         </div>
-        <p class="notes-location">Scroll for presenter notes<svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></p>
         <div class="navigation">
           <button id="previous" type="button" aria-controls="scene" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg>Previous</button>
-          <button id="next" type="button" class="primary" aria-controls="scene">Next<svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+          <button id="next" type="button" class="primary" aria-controls="scene" aria-disabled="true">Next<svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
         </div>
       </div>
     </nav>
-    <p id="announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
   </div>
+  <p id="announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
 </body>
 </html>
